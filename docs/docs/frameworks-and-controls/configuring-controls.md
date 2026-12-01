@@ -60,6 +60,14 @@ Used for controls that test that [CPU resource `request` values](https://kuberne
 
 * Default value: 0
 
+### hardenedSandboxRuntimeClasses
+
+Kubescape checks that Agent Sandbox workloads (Sandbox and SandboxTemplate) set `runtimeClassName` to one of the RuntimeClasses in this list (C-0297). Only the name is compared, so list only RuntimeClasses that use a hardened runtime such as gVisor or Kata Containers. An empty list disables the check.
+
+Default values:
+
+* `gvisor`
+
 ### imageRepositoryAllowList
 
 Kubescape checks that containers are using images from the allowed container registries configured in this list.
