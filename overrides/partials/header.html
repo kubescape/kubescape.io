@@ -70,6 +70,13 @@
       </label>
       {% include "partials/search.html" %}
     {% endif %}
+    <a href="https://cloud-native.slack.com/archives/C04EY3ZF9GE"
+       target="_blank" rel="noopener"
+       class="md-header__button md-icon slack-link"
+       title="Join Kubescape on CNCF Slack"
+       aria-label="Join Kubescape on CNCF Slack">
+      {% include ".icons/custom/slack.svg" %}
+    </a>
     {% if config.theme.palette and not config.theme.palette is mapping %}
       <div class="md-header__option ks-header-repo-option">
         <button type="button" class="md-header__button ks-header-repo-btn"
