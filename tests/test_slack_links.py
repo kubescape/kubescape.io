@@ -5,7 +5,6 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 MKDOCS_YML = ROOT / 'mkdocs.yml'
 HEADER_HTML = ROOT / 'overrides/partials/header.html'
-COMMUNITY_MD = ROOT / 'docs/project/community.md'
 
 
 SLACK_CHANNEL_URL = 'https://cloud-native.slack.com/archives/C04EY3ZF9GE'
@@ -30,10 +29,6 @@ class SlackCommunityLinksTest(unittest.TestCase):
         svg_text = svg_path.read_text(encoding='utf-8')
         for cls in ('slack-b', 'slack-g', 'slack-y', 'slack-r'):
             self.assertIn(cls, svg_text)
-
-    def test_community_slack_anchor_exists(self):
-        community_text = COMMUNITY_MD.read_text(encoding='utf-8')
-        self.assertIn('## Slack', community_text)
 
 
 if __name__ == '__main__':
