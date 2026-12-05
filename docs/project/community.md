@@ -7,6 +7,10 @@ Kubescape users and developers meet on the CNCF Slack.
 * [Join the CNCF Slack instance](https://slack.cncf.io/)
 * Look for Kubescape in the following channels: [#kubescape](https://cloud-native.slack.com/archives/C04EY3ZF9GE), [#kubescape-dev](https://cloud-native.slack.com/archives/C04GY6H082K)
 
+## LinkedIn
+
+[Follow Kubescape on LinkedIn](https://www.linkedin.com/showcase/cncf-kubescape/about/) for project updates.
+
 ## Mailing lists
 
 We have three mailing lists:

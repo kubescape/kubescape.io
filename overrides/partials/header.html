@@ -77,6 +77,15 @@
        aria-label="Join Kubescape on CNCF Slack">
       {% include ".icons/custom/slack.svg" %}
     </a>
+    {% for social in config.extra.social if social.icon == "fontawesome/brands/linkedin" %}
+      <a href="{{ social.link | e }}"
+         target="_blank" rel="noopener"
+         class="md-header__button md-icon"
+         title="{{ social.name | e }}"
+         aria-label="{{ social.name | e }}">
+        {% include ".icons/" ~ social.icon ~ ".svg" %}
+      </a>
+    {% endfor %}
     {% if config.theme.palette and not config.theme.palette is mapping %}
       <div class="md-header__option ks-header-repo-option">
         <button type="button" class="md-header__button ks-header-repo-btn"
