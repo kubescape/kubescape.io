@@ -1,7 +1,10 @@
 """Unit tests for the website's social links."""
 from pathlib import Path
+from types import SimpleNamespace
 import unittest
 
+from bs4 import BeautifulSoup
+from mkdocs.config import load_config
 from mkdocs.utils import yaml_load
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,6 +13,7 @@ HEADER_HTML = ROOT / 'overrides/partials/header.html'
 
 
 SLACK_CHANNEL_URL = 'https://cloud-native.slack.com/archives/C04EY3ZF9GE'
+LINKEDIN_SHOWCASE_URL = 'https://www.linkedin.com/showcase/cncf-kubescape/'
 
 
 class SocialLinksTest(unittest.TestCase):
@@ -23,7 +27,7 @@ class SocialLinksTest(unittest.TestCase):
         }, social)
         self.assertIn({
             'icon': 'fontawesome/brands/linkedin',
-            'link': 'https://www.linkedin.com/showcase/cncf-kubescape/about/',
+            'link': LINKEDIN_SHOWCASE_URL,
             'name': 'Kubescape on LinkedIn',
         }, social)
         self.assertIn({
@@ -32,6 +36,25 @@ class SocialLinksTest(unittest.TestCase):
             'name': 'Kubescape on X',
         }, social)
         self.assertNotIn('fontawesome/brands/twitter', [entry['icon'] for entry in social])
+
+    def test_rendered_header_links_to_the_linkedin_showcase(self):
+        config = load_config(config_file=str(MKDOCS_YML))
+        template = config.theme.get_env().from_string(
+            '{% import "partials/language.html" as lang with context %}'
+            '{% set features = config.theme.features %}'
+            '{% include "partials/header.html" %}'
+        )
+        html = template.render(
+            config=config,
+            nav={'homepage': {'url': ''}},
+            page=SimpleNamespace(title='Home', url='', meta={}),
+            base_url='.',
+        )
+        header = BeautifulSoup(html, 'html.parser')
+        links = header.select('header a[aria-label="Kubescape on LinkedIn"]')
+        self.assertEqual(len(links), 1)
+        self.assertEqual(links[0]['href'], LINKEDIN_SHOWCASE_URL)
+        self.assertIsNotNone(links[0].select_one('svg path'))
 
     def test_header_partial_includes_slack_button(self):
         header_text = HEADER_HTML.read_text(encoding='utf-8')

@@ -9,7 +9,7 @@ Kubescape users and developers meet on the CNCF Slack.
 
 ## LinkedIn
 
-[Follow Kubescape on LinkedIn](https://www.linkedin.com/showcase/cncf-kubescape/about/) for project updates.
+[Follow Kubescape on LinkedIn](https://www.linkedin.com/showcase/cncf-kubescape/) for project updates.
 
 ## Mailing lists
 
