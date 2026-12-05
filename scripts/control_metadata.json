@@ -1026,5 +1026,29 @@
   "C-0284": {
     "title": "Ensure that the Kubelet is configured to limit pod PIDS",
     "category": "container"
+  },
+  "C-0297": {
+    "title": "Agent Sandbox hardened runtime class",
+    "category": "container"
+  },
+  "C-0309": {
+    "title": "Agent Sandbox service account token isolation",
+    "category": "rbac"
+  },
+  "C-0311": {
+    "title": "Agent Sandbox container resource limits",
+    "category": "container"
+  },
+  "C-0312": {
+    "title": "Agent runtime image digest pinning",
+    "category": "container"
+  },
+  "C-0313": {
+    "title": "Agent runtime image registries",
+    "category": "container"
+  },
+  "C-0314": {
+    "title": "Agent Sandbox managed network policy",
+    "category": "network"
   }
 }

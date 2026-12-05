@@ -2613,6 +2613,66 @@ Explore and filter all Kubescape controls by identifier, title, category, or sev
       <button type="button" class="ks-copy-cmd-btn" data-cmd="kubescape scan control C-0284" title="Copy scan command">📋 Copy scan command</button>
     </div>
   </div>
+  <div class="ks-control-card" data-id="C-0297" data-sev="high" data-cat="container">
+    <div class="ks-card-header">
+      <a class="ks-card-id" href="c-0297/">C-0297</a>
+      <span class="ks-badge ks-badge-high">High</span>
+    </div>
+    <a class="ks-card-title" href="c-0297/">Agent Sandbox hardened runtime class</a>
+    <div class="ks-card-footer">
+      <button type="button" class="ks-copy-cmd-btn" data-cmd="kubescape scan control C-0297" title="Copy scan command">📋 Copy scan command</button>
+    </div>
+  </div>
+  <div class="ks-control-card" data-id="C-0309" data-sev="high" data-cat="rbac">
+    <div class="ks-card-header">
+      <a class="ks-card-id" href="c-0309/">C-0309</a>
+      <span class="ks-badge ks-badge-high">High</span>
+    </div>
+    <a class="ks-card-title" href="c-0309/">Agent Sandbox service account token isolation</a>
+    <div class="ks-card-footer">
+      <button type="button" class="ks-copy-cmd-btn" data-cmd="kubescape scan control C-0309" title="Copy scan command">📋 Copy scan command</button>
+    </div>
+  </div>
+  <div class="ks-control-card" data-id="C-0311" data-sev="high" data-cat="container">
+    <div class="ks-card-header">
+      <a class="ks-card-id" href="c-0311/">C-0311</a>
+      <span class="ks-badge ks-badge-high">High</span>
+    </div>
+    <a class="ks-card-title" href="c-0311/">Agent Sandbox container resource limits</a>
+    <div class="ks-card-footer">
+      <button type="button" class="ks-copy-cmd-btn" data-cmd="kubescape scan control C-0311" title="Copy scan command">📋 Copy scan command</button>
+    </div>
+  </div>
+  <div class="ks-control-card" data-id="C-0312" data-sev="high" data-cat="container">
+    <div class="ks-card-header">
+      <a class="ks-card-id" href="c-0312/">C-0312</a>
+      <span class="ks-badge ks-badge-high">High</span>
+    </div>
+    <a class="ks-card-title" href="c-0312/">Agent runtime image digest pinning</a>
+    <div class="ks-card-footer">
+      <button type="button" class="ks-copy-cmd-btn" data-cmd="kubescape scan control C-0312" title="Copy scan command">📋 Copy scan command</button>
+    </div>
+  </div>
+  <div class="ks-control-card" data-id="C-0313" data-sev="high" data-cat="container">
+    <div class="ks-card-header">
+      <a class="ks-card-id" href="c-0313/">C-0313</a>
+      <span class="ks-badge ks-badge-high">High</span>
+    </div>
+    <a class="ks-card-title" href="c-0313/">Agent runtime image registries</a>
+    <div class="ks-card-footer">
+      <button type="button" class="ks-copy-cmd-btn" data-cmd="kubescape scan control C-0313" title="Copy scan command">📋 Copy scan command</button>
+    </div>
+  </div>
+  <div class="ks-control-card" data-id="C-0314" data-sev="high" data-cat="network">
+    <div class="ks-card-header">
+      <a class="ks-card-id" href="c-0314/">C-0314</a>
+      <span class="ks-badge ks-badge-high">High</span>
+    </div>
+    <a class="ks-card-title" href="c-0314/">Agent Sandbox managed network policy</a>
+    <div class="ks-card-footer">
+      <button type="button" class="ks-copy-cmd-btn" data-cmd="kubescape scan control C-0314" title="Copy scan command">📋 Copy scan command</button>
+    </div>
+  </div>
 
 <!-- ks:controls:cards:end -->
 </div>
