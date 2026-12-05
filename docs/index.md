@@ -78,6 +78,7 @@ If you feel inspired to contribute to Kubescape, check out our [CONTRIBUTING](ht
 * Feel free to pick a task from the [board](https://github.com/orgs/kubescape/projects/4) or suggest a feature of your own.
 * Open an issueon the board. We aim to respond to all issues within 48 hours.
 * [Join the CNCF Slack](https://slack.cncf.io/) and then our [users](https://cloud-native.slack.com/archives/C04EY3ZF9GE) or [developers](https://cloud-native.slack.com/archives/C04GY6H082K) channel.
+* [Follow Kubescape on LinkedIn](https://www.linkedin.com/showcase/cncf-kubescape/) for project updates.
 
 The Kubescape project follows the [CNCF Code of Conduct](https://github.com/cncf/foundation/blob/master/code-of-conduct.md).
 

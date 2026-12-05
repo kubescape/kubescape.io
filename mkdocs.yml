@@ -64,8 +64,12 @@ extra:
     - icon: fontawesome/brands/slack
       link: https://cloud-native.slack.com/archives/C04EY3ZF9GE
       name: Kubescape on CNCF Slack
-    - icon: fontawesome/brands/twitter
-      link: https://twitter.com/@kubescape
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/showcase/cncf-kubescape/
+      name: Kubescape on LinkedIn
+    - icon: fontawesome/brands/x-twitter
+      link: https://x.com/kubescape
+      name: Kubescape on X
     - icon: fontawesome/brands/github
       link: https://github.com/kubescape/kubescape
 extra_css:
