@@ -90,26 +90,6 @@ brew install kubescape
 
 ## Linux
 
-### Ubuntu
-
-The Kubescape maintainers build each release and upload the packages to a [personal package archive (PPA)](https://help.launchpad.net/Packaging/PPA).
-
-To install Kubescape with `apt`:
-
-```bash
-sudo add-apt-repository ppa:kubescape/kubescape
-sudo apt update
-sudo apt install kubescape
-```
-
-Kubescape can also be installed from [the Snap Store](https://snapcraft.io/kubescape).
-
-### Red Hat, CentOS, Fedora and other RPM-based distributions, and Debian
-
-The Kubescape maintainers build each release and upload the packages to the openSUSE Build Service (OBS), which builds packages in `RPM` and `deb` format for many different distributions and platforms.
-
-[Installation instructions for each distribution are available on the OBS page](https://software.opensuse.org/download.html?project=home%3Akubescape&package=kubescape).
-
 ### openSUSE
 
 Kubescape is packaged for the Zypper package manager.
@@ -218,4 +198,3 @@ You can also download a single artifact, and scan with the `--use-from` flag:
 ## Next steps
 
 * [Learn how to install the Kubescape Operator in your Kubernetes cluster](install-operator.md)
-* [Check out the GitHub repository for Kubescape packaging](https://github.com/kubescape/packaging)
