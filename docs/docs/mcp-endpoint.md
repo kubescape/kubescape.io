@@ -62,7 +62,10 @@ This also creates two ClusterRoles to give to agents (`storage.mcp.readerCluster
 | `kubescape-mcp-reader` | Using the endpoint, and reading vulnerability reports and configuration scans |
 | `kubescape-mcp-runtime-reader` | Reading SBOMs (full package lists) and container profiles (runtime behaviour). These are more sensitive, so they are granted separately. |
 
-In chart 1.42.0, `kubescape-mcp-reader` does not yet allow reading configuration scan summaries, so the `list_configuration_security_scan_summaries` tool answers `RBAC_DENIED`. Later chart versions include it.
+Chart 1.42.0 has two gaps in `kubescape-mcp-reader`, both fixed in later chart versions:
+
+- It does not allow reading configuration scan summaries, so the `list_configuration_security_scan_summaries` tool answers `RBAC_DENIED`.
+- It allows only `create` on the endpoint, not `get`. Clients built on the MCP TypeScript SDK, such as Gemini CLI, send a `GET` after connecting to open a stream for messages from the server, and chart 1.42.0 refuses it with HTTP 403. Depending on the client, it reports `Failed to open SSE stream: Forbidden` and carries on, or disconnects before it lists the tools. Step 2 shows how to allow the `GET` on chart 1.42.0.
 
 ## Step 2: Give an agent access
 
@@ -90,6 +93,15 @@ kubectl -n kubescape create rolebinding ai-agent-mcp \
 #   --clusterrole=kubescape-mcp-runtime-reader --serviceaccount=ai-agent:agent
 ```
 
+With chart 1.42.0, also allow the `GET` that TypeScript SDK clients send (later chart versions include it in `kubescape-mcp-reader`):
+
+```bash
+kubectl create clusterrole kubescape-mcp-stream \
+  --verb=get --resource=mcpservers.spdx.softwarecomposition.kubescape.io/mcp
+kubectl -n ai-agent create rolebinding agent-mcp-stream \
+  --clusterrole=kubescape-mcp-stream --serviceaccount=ai-agent:agent
+```
+
 To let the agent read the configuration scans of the workloads in another namespace, add the same `kubescape-mcp-reader` RoleBinding in that namespace.
 
 Check the access:
@@ -97,9 +109,11 @@ Check the access:
 ```bash
 kubectl auth can-i create mcpservers.spdx.softwarecomposition.kubescape.io --subresource=mcp \
   -n ai-agent --as=system:serviceaccount:ai-agent:agent
+kubectl auth can-i get mcpservers.spdx.softwarecomposition.kubescape.io --subresource=mcp \
+  -n ai-agent --as=system:serviceaccount:ai-agent:agent
 ```
 
-The answer should be `yes`.
+Both answers should be `yes`. With chart 1.42.0, the second one is `no` until you add the `kubescape-mcp-stream` role above.
 
 ## Step 3: Connect a client
 
@@ -168,7 +182,7 @@ These chart values limit the load that MCP calls can put on storage. They are in
 | A tool answer with `"code":"RBAC_DENIED"` | The caller may use the endpoint but may not read that kind of object in that namespace | Bind the ClusterRole that covers it (`kubescape-mcp-reader` or `kubescape-mcp-runtime-reader`) in the namespace the tool reads |
 | HTTP 404 for the endpoint path | The endpoint is off | Set `storage.mcp.enabled=true` |
 | HTTP 429 | Too many calls at once | Retry after the time in the `Retry-After` header, or raise `storage.mcp.maxRunning` |
-| A client connects but lists no tools | Clients built on the MCP TypeScript SDK also send a `GET` after connecting, which needs the `get` permission | Use `kubescape-mcp-reader`, which includes `get` |
+| A client connects but lists no tools, or reports `Failed to open SSE stream: Forbidden` | Clients built on the MCP TypeScript SDK also send a `GET` after connecting, which needs the `get` permission. `kubescape-mcp-reader` in chart 1.42.0 has only `create` | With chart 1.42.0, add the `kubescape-mcp-stream` role from Step 2. In later chart versions, `kubescape-mcp-reader` includes `get` |
 
 ## Learn more
 
