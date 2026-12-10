@@ -94,6 +94,7 @@ nav:
         - 'Accepting risk': 'docs/accepting-risk.md'
         - 'Connecting to providers': 'docs/providers.md'
         - 'MCP Server': 'docs/mcp-server.md'
+        - 'In-cluster MCP endpoint': 'docs/mcp-endpoint.md'
         - Kubescape Operator:
             - 'Overview': 'docs/operator/index.md'
             - 'Vulnerability scanning': 'docs/operator/vulnerabilities.md'

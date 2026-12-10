@@ -2,6 +2,8 @@
 
 Kubescape exposes its Kubernetes security findings through an MCP (Model Context Protocol) server bundled inside the CLI. When you register this server in Cursor or Claude Desktop, the IDE can query live vulnerability and configuration data directly from your connected clusters.
 
+To let an agent that runs inside the cluster read Kubescape's results with its own ServiceAccount, use the [in-cluster MCP endpoint](mcp-endpoint.md) instead.
+
 ### High Level Diagram
 
 ```mermaid
