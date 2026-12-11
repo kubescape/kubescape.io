@@ -3,14 +3,20 @@
 
 name: Auto-approve Controls Documentation PR
 
-on: pull_request_target
+# pull_request, not pull_request_target: GitHub restricts pull_request_target
+# on public repositories by default, so every pull request from a fork ended
+# in a startup failure (#206). The controls documentation sync opens its pull
+# requests from a branch of this repository, where pull_request still gets a
+# token that can approve.
+on: pull_request
 
 jobs:
   auto-approve:
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write  # Permissions required for the job
-    # Condition for auto-approving the pull request from a specific user
-    if: github.actor == 'kubescape'  
+    # Condition for auto-approving the pull request from a specific user, on a
+    # branch of this repository. Pull requests from forks are skipped.
+    if: github.actor == 'kubescape' && github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: hmarr/auto-approve-action@v3
