@@ -1,0 +1,8 @@
+# The Content-Security-Policy below is enforced. The wider policy is report-only
+# until it has been checked on the live site.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: base-uri 'self'; frame-ancestors 'none'; object-src 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://consent.cookiebot.com https://consentcdn.cookiebot.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://github.com https://*.githubusercontent.com https://contrib.rocks https://img.shields.io https://files.readme.io https://imgsct.cookiebot.com https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://api.github.com https://consent.cookiebot.com https://consentcdn.cookiebot.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.youtube.com https://docs.google.com https://consentcdn.cookiebot.com https://www.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'
