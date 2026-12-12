@@ -121,7 +121,7 @@ Read it top to bottom:
 1. The first workload is the one to fix first. Here it is externally reachable through a NodePort, its ServiceAccount can act as cluster-admin, and the package with the critical vulnerability is loaded.
 2. In `top_findings`, prefer findings with `"loaded": "yes"` and `"fixable": true`, and upgrade to `fixed_in`.
 3. `loaded_fixable` in `findings` is how many of the workload's findings you can clear with an upgrade right away.
-4. If `truncated` is `true`, `narrow_with` shows how many workloads each namespace has. Ask about one namespace instead of raising `limit`. The tool takes `namespace`, `min_severity`, `limit` and `top_findings`; exposure and blast radius are always computed for every ranked workload.
+4. If `truncated` is `true`, `narrow_with` shows how many workloads each namespace has. Ask about one namespace instead of raising `limit`. The tool takes `namespace`, `min_severity`, `limit` and `top_findings`, and three filters: `exposure` (any of `external`, `open`, `unknown` or `isolated`), `loaded_only` (drops findings whose package is known not to be loaded; `unknown` is kept because it is not proof the package is unused) and `fixable_only` (keeps findings with a fixed version). Exposure and blast radius are always computed for every ranked workload; the filters narrow what is counted and ranked.
 
 ## Why is a signal unknown?
 
