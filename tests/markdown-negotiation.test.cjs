@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { test } = require('node:test');
@@ -72,6 +73,15 @@ test('serves the Markdown copy with its own content type and cache headers', asy
   assert.equal(response.headers.get('Cache-Control'), 'public,max-age=0,must-revalidate');
   assert.equal(response.headers.get('ETag'), '"abc"');
   assert.equal(await response.text(), '# Getting started\n');
+});
+
+test('serves the Markdown copy with the security headers from docs/_headers', async () => {
+  serve({ '/docs/index.md': '# Docs\n' });
+  const response = await negotiate('/docs/');
+  const configured = readFileSync(join(__dirname, '..', 'docs/_headers'), 'utf8');
+  for (const name of ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Content-Security-Policy']) {
+    assert.ok(configured.includes(`  ${name}: ${response.headers.get(name)}\n`), name);
+  }
 });
 
 test('falls back to HTML with Vary: Accept when a page has no Markdown copy', async () => {

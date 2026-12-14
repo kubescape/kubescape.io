@@ -114,6 +114,11 @@ export default async (request, context) => {
   const headers = new Headers({
     "Content-Type": "text/markdown; charset=utf-8",
     "Vary": "Accept",
+    // Netlify does not apply docs/_headers to this response, so keep these in sync.
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Content-Security-Policy": "base-uri 'self'; frame-ancestors 'none'; object-src 'none'",
   });
   for (const name of ["Cache-Control", "ETag"]) {
     if (markdown.headers.has(name)) headers.set(name, markdown.headers.get(name));
