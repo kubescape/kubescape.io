@@ -39,7 +39,7 @@ helm upgrade --install kubescape kubescape/kubescape-operator -n kubescape --cre
 kubectl get pods -n kubescape
 ```
 
-Both capabilities matter for this guide. `vulnerabilityScan` stores the vulnerability reports the tool reads. `relevancy` turns on runtime profiling and adds a second, filtered report per workload container with only the packages that were actually loaded; without it the tool cannot tell whether a package is loaded and says `unknown` for every finding. See [Why is a signal unknown?](#why-is-a-signal-unknown).
+Both capabilities matter for this guide. `vulnerabilityScan` stores the vulnerability reports the tool reads. `relevancy` turns on runtime profiling and adds a second, filtered report per workload container with only the packages that were actually loaded; without it the tool cannot tell whether a package is loaded and says `unknown` for every finding. Both are already `enable` in the kubescape-operator chart's default values, so the two `--set` flags only make the requirement explicit and guard against a non-default install; if you installed the operator earlier with its defaults, you do not need to reinstall it. See [Why is a signal unknown?](#why-is-a-signal-unknown).
 
 The operator is ready when its pods are `Running`. The image scans start with the next scheduled pass; [Monitoring vulnerabilities across your cluster](vulnerability-monitoring.md#2-wait-for-the-first-results) explains how to trigger one immediately.
 
