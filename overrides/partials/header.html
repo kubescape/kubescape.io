@@ -80,7 +80,7 @@
     {% for social in config.extra.social if social.icon == "fontawesome/brands/linkedin" %}
       <a href="{{ social.link | e }}"
          target="_blank" rel="noopener"
-         class="md-header__button md-icon"
+         class="md-header__button md-icon linkedin-link"
          title="{{ social.name | e }}"
          aria-label="{{ social.name | e }}">
         {% include ".icons/" ~ social.icon ~ ".svg" %}
