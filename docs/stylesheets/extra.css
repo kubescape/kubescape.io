@@ -58,7 +58,8 @@ h1, h2, h3 {
   outline-offset: -2px;
 }
 
-.slack-link.md-header__button {
+.slack-link.md-header__button,
+.linkedin-link.md-header__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -73,26 +74,36 @@ h1, h2, h3 {
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.slack-link.md-header__button:focus-visible {
+.slack-link.md-header__button:focus-visible,
+.linkedin-link.md-header__button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
 
-.slack-link.md-header__button svg {
+.slack-link.md-header__button svg,
+.linkedin-link.md-header__button svg {
   width: 22px;
   height: 22px;
 }
 
-.slack-link.md-header__button .slack-icon path {
+.slack-link.md-header__button .slack-icon path,
+.linkedin-link.md-header__button svg path {
   fill: currentColor;
   transition: fill 0.2s ease;
 }
 
 .slack-link.md-header__button:hover,
-.slack-link.md-header__button:focus-visible {
+.slack-link.md-header__button:focus-visible,
+.linkedin-link.md-header__button:hover,
+.linkedin-link.md-header__button:focus-visible {
   background-color: #ffffff;
   transform: scale(1.06);
   opacity: 1;
+}
+
+.linkedin-link.md-header__button:hover svg path,
+.linkedin-link.md-header__button:focus-visible svg path {
+  fill: #0A66C2;
 }
 
 .slack-link.md-header__button:hover .slack-b,
@@ -284,12 +295,14 @@ h1, h2, h3 {
    ========================================================================== */
 
 /* Header Repo Button */
-.ks-header-repo-btn {
+.ks-header-repo-btn.md-header__button {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 2px;
   height: 44px;
-  padding: 8px 10px;
+  padding: 4px 10px;
   margin: 0 2px;
   color: #d5d7df;
   background: transparent;
@@ -301,12 +314,12 @@ h1, h2, h3 {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.ks-header-repo-btn:hover {
+.ks-header-repo-btn.md-header__button:hover {
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
 }
 
-.ks-header-repo-btn:focus-visible {
+.ks-header-repo-btn.md-header__button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: -2px;
 }

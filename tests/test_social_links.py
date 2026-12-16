@@ -70,6 +70,13 @@ class SocialLinksTest(unittest.TestCase):
         for cls in ('slack-b', 'slack-g', 'slack-y', 'slack-r'):
             self.assertIn(cls, svg_text)
 
+    def test_header_partial_and_css_style_linkedin_hover_color(self):
+        header_text = HEADER_HTML.read_text(encoding='utf-8')
+        self.assertIn('class="md-header__button md-icon linkedin-link"', header_text)
+        css_text = (ROOT / 'docs/stylesheets/extra.css').read_text(encoding='utf-8')
+        self.assertIn('.linkedin-link.md-header__button:hover svg path', css_text)
+        self.assertIn('fill: #0A66C2;', css_text)
+
 
 if __name__ == '__main__':
     unittest.main()
