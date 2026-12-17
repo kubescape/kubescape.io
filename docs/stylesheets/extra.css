@@ -284,12 +284,14 @@ h1, h2, h3 {
    ========================================================================== */
 
 /* Header Repo Button */
-.ks-header-repo-btn {
+.ks-header-repo-btn.md-header__button {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 2px;
   height: 44px;
-  padding: 8px 10px;
+  padding: 4px 10px;
   margin: 0 2px;
   color: #d5d7df;
   background: transparent;
@@ -301,12 +303,12 @@ h1, h2, h3 {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.ks-header-repo-btn:hover {
+.ks-header-repo-btn.md-header__button:hover {
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
 }
 
-.ks-header-repo-btn:focus-visible {
+.ks-header-repo-btn.md-header__button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: -2px;
 }
