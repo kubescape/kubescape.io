@@ -1027,9 +1027,101 @@
     "title": "Ensure that the Kubelet is configured to limit pod PIDS",
     "category": "container"
   },
+  "C-0285": {
+    "title": "Cluster Access Manager API to streamline and enhance the management of access controls within EKS clusters",
+    "category": "cluster"
+  },
+  "C-0286": {
+    "title": "Client certificate authentication should not be used for users",
+    "category": "rbac"
+  },
+  "C-0287": {
+    "title": "Service account token authentication should not be used for users",
+    "category": "rbac"
+  },
+  "C-0288": {
+    "title": "Bootstrap token authentication should not be used for users",
+    "category": "rbac"
+  },
+  "C-0289": {
+    "title": "Configure Image Provenance using ImagePolicyWebhook admission controller",
+    "category": "container"
+  },
+  "C-0290": {
+    "title": "Ensure that the --service-account-extend-token-expiration parameter is set to false",
+    "category": "cluster"
+  },
+  "C-0291": {
+    "title": "Ensure that the kube-proxy metrics service is bound to localhost",
+    "category": "cluster"
+  },
+  "C-0292": {
+    "title": "Nginx Ingress Controller End of Life",
+    "category": "network"
+  },
+  "C-0293": {
+    "title": "Service with no workload",
+    "category": "container"
+  },
+  "C-0294": {
+    "title": "Deprecated serviceAccount field",
+    "category": "container"
+  },
+  "C-0295": {
+    "title": "Duplicate environment variable",
+    "category": "container"
+  },
+  "C-0296": {
+    "title": "Mismatching selector",
+    "category": "container"
+  },
   "C-0297": {
     "title": "Agent Sandbox hardened runtime class",
     "category": "container"
+  },
+  "C-0298": {
+    "title": "Dangling Ingress backend",
+    "category": "network"
+  },
+  "C-0299": {
+    "title": "Dangling NetworkPolicy",
+    "category": "network"
+  },
+  "C-0300": {
+    "title": "Dangling HPA target",
+    "category": "container"
+  },
+  "C-0301": {
+    "title": "Agent Sandbox egress policy enforcement",
+    "category": "network"
+  },
+  "C-0302": {
+    "title": "Dangling Gateway API backend",
+    "category": "network"
+  },
+  "C-0303": {
+    "title": "Agent Sandbox resource ceilings",
+    "category": "container"
+  },
+  "C-0304": {
+    "title": "Agent Sandbox image provenance",
+    "category": "container"
+  },
+  "C-0305": {
+    "title": "No rolling update strategy",
+    "category": "container"
+  },
+  "C-0306": {
+    "title": "Images not pinned to digest",
+    "category": "container"
+  },
+  "C-0307": {
+    "title": "Non-existent service account",
+    "category": "rbac"
+  },
+  "C-0308": {
+    "title": "Minimize user access to GCP Artifact Registry",
+    "category": "rbac"
   },
   "C-0309": {
     "title": "Agent Sandbox service account token isolation",
@@ -1050,5 +1142,41 @@
   "C-0314": {
     "title": "Agent Sandbox managed network policy",
     "category": "network"
+  },
+  "C-0315": {
+    "title": "Agent Sandbox strict egress policy",
+    "category": "network"
+  },
+  "C-0316": {
+    "title": "Agent Sandbox claim override restrictions",
+    "category": "container"
+  },
+  "C-0317": {
+    "title": "Agent Substrate Worker Pod resource ceilings",
+    "category": "container"
+  },
+  "C-0318": {
+    "title": "Ensure that the --seccomp-default parameter is set to true",
+    "category": "container"
+  },
+  "C-0319": {
+    "title": "Mount security options",
+    "category": "container"
+  },
+  "C-0320": {
+    "title": "Kubernetes API server has known vulnerabilities",
+    "category": "cluster"
+  },
+  "C-0321": {
+    "title": "Kubelet has known vulnerabilities",
+    "category": "container"
+  },
+  "C-0322": {
+    "title": "Container runtime has known vulnerabilities",
+    "category": "container"
+  },
+  "C-0327": {
+    "title": "Kagent MCP server unauthenticated",
+    "category": "container"
   }
 }
