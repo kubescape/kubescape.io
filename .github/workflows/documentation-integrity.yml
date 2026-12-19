@@ -28,6 +28,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.10'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
       - name: Install locked documentation dependencies
         run: |
           mkdir -p tmp/validation/ci
@@ -65,6 +68,8 @@ jobs:
           PY
       - name: Test the link checker
         run: python -B -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee tmp/validation/ci/tests.log
+      - name: Run Node.js tests
+        run: node --test tests/*.test.cjs 2>&1 | tee tmp/validation/ci/node-tests.log
       - name: Build the site
         id: build
         run: python -m mkdocs build --strict --clean 2>&1 | tee tmp/validation/ci/build.log
