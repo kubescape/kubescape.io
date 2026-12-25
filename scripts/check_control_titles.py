@@ -78,7 +78,7 @@ def parse_source_control(markdown_path: Path):
         'file': markdown_path.name,
         'frontmatter_title': frontmatter_title,
         'h1': h1_line,
-        'has_descriptive_h1': bool(h1_line and len(h1_line.split('-', 1)) > 1),
+        'has_descriptive_h1': bool(h1_line and re.match(r'^C-\d+\s+-\s+\S', h1_line)),
         'backlink_before_h1': has_backlink_before_h1,
     }
 
@@ -148,9 +148,16 @@ def main(argv=None):
 
     sources = {}
     source_order_failures = []
+    missing_title_failures = []
     for md_file in sorted(args.controls_dir.glob('c-*.md')):
         info = parse_source_control(md_file)
         sources[md_file.name] = info
+        if not info['has_descriptive_h1'] and not info['frontmatter_title']:
+            missing_title_failures.append({
+                'file': md_file.name,
+                'path': str(md_file),
+                'reason': 'Missing both descriptive H1 heading and frontmatter title',
+            })
         if info['backlink_before_h1'] and info['has_descriptive_h1']:
             source_order_failures.append({
                 'file': md_file.name,
@@ -170,11 +177,14 @@ def main(argv=None):
             return 2
 
     rendered_findings = rendered_result['findings'] if rendered_result else []
-    total_failures = len(source_order_failures) + len(rendered_findings)
+    total_failures = (
+        len(missing_title_failures) + len(source_order_failures) + len(rendered_findings)
+    )
 
     report_data = {
         'controls_scanned': len(sources),
         'descriptive_headings_found': sum(1 for s in sources.values() if s['has_descriptive_h1']),
+        'missing_title_failures': missing_title_failures,
         'source_order_failures': source_order_failures,
         'rendered_site_checked': bool(args.site_dir),
         'rendered_findings': rendered_findings,
@@ -186,8 +196,11 @@ def main(argv=None):
         args.report.write_text(json.dumps(report_data, indent=2) + '\n', encoding='utf-8')
 
     if total_failures > 0:
-        print(f"FAILED: Found {len(source_order_failures)} source ordering defects "
+        print(f"FAILED: Found {len(missing_title_failures)} missing title defects, "
+              f"{len(source_order_failures)} source ordering defects "
               f"and {len(rendered_findings)} rendered title defects.")
+        for f in missing_title_failures:
+            print(f"  [Missing Title] {f['file']}: {f['reason']}")
         for f in source_order_failures:
             print(f"  [Source Order] {f['file']}: {f['reason']} (H1: {f['h1']})")
         for f in rendered_findings:

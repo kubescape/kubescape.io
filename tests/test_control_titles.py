@@ -63,8 +63,7 @@ class ControlTitlesTest(unittest.TestCase):
         self.assertEqual(len(report['source_order_failures']), 1)
         self.assertEqual(report['source_order_failures'][0]['file'], 'c-0005.md')
 
-    def test_control_without_descriptive_h1_does_not_fail_unjustly(self):
-        # 193 controls lack a descriptive name; they should not block the build
+    def test_control_missing_h1_and_frontmatter_title_fails(self):
         self.write_control(
             'c-0074.md',
             '[← Back to all controls](index.md)\n\n'
@@ -72,10 +71,40 @@ class ControlTitlesTest(unittest.TestCase):
             '## Severity\nMedium\n'
         )
         code, stdout, stderr, report = self.run_check()
-        self.assertEqual(code, 0)
-        self.assertTrue(report['passed'])
+        self.assertEqual(code, 1)
+        self.assertFalse(report['passed'])
+        self.assertEqual(len(report['missing_title_failures']), 1)
+        self.assertEqual(report['missing_title_failures'][0]['file'], 'c-0074.md')
         self.assertEqual(len(report['source_order_failures']), 0)
         self.assertEqual(report['descriptive_headings_found'], 0)
+
+    def test_id_only_h1_without_frontmatter_fails(self):
+        self.write_control(
+            'c-0074.md',
+            '# C-0074\n\n'
+            '[← Back to all controls](index.md)\n\n'
+            '## Severity\nMedium\n'
+        )
+        code, stdout, stderr, report = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertFalse(report['passed'])
+        self.assertEqual(len(report['missing_title_failures']), 1)
+        self.assertEqual(report['missing_title_failures'][0]['file'], 'c-0074.md')
+        self.assertEqual(report['descriptive_headings_found'], 0)
+
+    def test_frontmatter_title_without_h1_passes(self):
+        self.write_control(
+            'c-0075.md',
+            '---\n'
+            'title: "C-0075 - Sample Control"\n'
+            '---\n\n'
+            '[← Back to all controls](index.md)\n\n'
+            '## Severity\nLow\n'
+        )
+        code, stdout, stderr, report = self.run_check()
+        self.assertEqual(code, 0)
+        self.assertTrue(report['passed'])
+        self.assertEqual(len(report['missing_title_failures']), 0)
 
     def test_explicit_anchor_and_frontmatter_title_handled(self):
         self.write_control(
