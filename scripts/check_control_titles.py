@@ -78,7 +78,7 @@ def parse_source_control(markdown_path: Path):
         'file': markdown_path.name,
         'frontmatter_title': frontmatter_title,
         'h1': h1_line,
-        'has_descriptive_h1': bool(h1_line and len(h1_line.split('-', 1)) > 1),
+        'has_descriptive_h1': bool(h1_line and re.match(r'^C-\d+\s+-\s+\S', h1_line)),
         'backlink_before_h1': has_backlink_before_h1,
     }
 
