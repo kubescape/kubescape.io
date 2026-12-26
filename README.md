@@ -35,6 +35,7 @@ python3.10 -m venv tmp/docs-venv
 tmp/docs-venv/bin/python -m pip install --require-hashes -r tmp/validation/locked-requirements.txt
 tmp/docs-venv/bin/python -m pip check
 tmp/docs-venv/bin/python -B -m unittest discover -s tests -p 'test_*.py' -v
+node --test tests/*.test.cjs
 tmp/docs-venv/bin/python -m mkdocs build --strict --clean
 tmp/docs-venv/bin/python scripts/check_links.py internal --site-dir site --report tmp/validation/internal-links.json
 ```
